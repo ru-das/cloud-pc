@@ -16,8 +16,6 @@
   },
   "hostRequirements": {
     "cpus": 16,
-    "memory": "32gb",
-    "storage": "128gb"
   },
   "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libtinfo5 libncurses5 libxrender1 libxtst6 libxi6 libgtk-3-0 locales gcc make xterm scrot && sudo locale-gen en_US.UTF-8"
 }
