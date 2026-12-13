@@ -1,9 +1,23 @@
 {
-  "name": "Cloud PC",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "name": "vivado-desktop",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "webPort": "6080"
+    }
   },
   "forwardPorts": [6080],
-  "hostRequirements": {"cpus": 4}
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop (noVNC)",
+      "onAutoForward": "silent"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 16,
+    "memory": "32gb",
+    "storage": "128gb"
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libtinfo5 libncurses5 libxrender1 libxtst6 libxi6 libgtk-3-0 locales gcc make xterm scrot && sudo locale-gen en_US.UTF-8"
 }
